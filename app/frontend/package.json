@@ -1,8 +1,8 @@
 {
-  "name": "legacyops-frontend",
+  "name": "retailops-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "React frontend for Legacy Retail Operations System",
+  "description": "React frontend for RetailOps Delivery Lab",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",

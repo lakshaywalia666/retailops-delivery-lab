@@ -353,8 +353,8 @@ export default function App() {
     <main>
       <header className="hero">
         <div>
-          <p className="eyebrow">LegacyOps 2026 Workload</p>
-          <h1>Legacy Retail Operations System</h1>
+          <p className="eyebrow">RetailOps 2026 Workload</p>
+          <h1>RetailOps Delivery Lab</h1>
           <p className="subtitle">
             A simple retail app for DevOps modernization: deploy it, monitor it, secure it, back it up, and recover it.
           </p>

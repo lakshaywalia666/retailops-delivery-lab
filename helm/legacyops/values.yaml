@@ -1,16 +1,16 @@
 namespace:
-  name: legacyops
+  name: retailops
 
 app:
-  name: legacyops
-  partOf: legacyops-2026
+  name: retailops
+  partOf: retailops-2026
   version: "1.0.0"
 
 backend:
-  name: legacyops-backend
+  name: retailops-backend
   replicaCount: 1
   image:
-    repository: ghcr.io/lakshaywalia666/legacyops-2026-hybrid-devops/legacyops-backend
+    repository: ghcr.io/lakshaywalia666/retailops-2026-hybrid-devops/retailops-backend
     tag: latest
     pullPolicy: IfNotPresent
   service:
@@ -20,10 +20,10 @@ backend:
     nodePort: 30081
 
 frontend:
-  name: legacyops-frontend
+  name: retailops-frontend
   replicaCount: 1
   image:
-    repository: ghcr.io/lakshaywalia666/legacyops-2026-hybrid-devops/legacyops-frontend
+    repository: ghcr.io/lakshaywalia666/retailops-2026-hybrid-devops/retailops-frontend
     tag: latest
     pullPolicy: IfNotPresent
   service:
@@ -33,7 +33,7 @@ frontend:
     nodePort: 30080
 
 postgres:
-  name: legacyops-postgres
+  name: retailops-postgres
   replicaCount: 1
   image:
     repository: postgres
@@ -48,7 +48,7 @@ postgres:
     size: 1Gi
 
 redis:
-  name: legacyops-redis
+  name: retailops-redis
   replicaCount: 1
   image:
     repository: redis
@@ -60,15 +60,15 @@ redis:
     targetPort: 6379
 
 config:
-  APP_NAME: "Legacy Retail Operations System"
+  APP_NAME: "RetailOps Delivery Lab"
   APP_ENV: "kubernetes"
   APP_VERSION: "1.0.0"
   REDIS_REQUIRED: "true"
   CORS_ORIGINS: "http://localhost:3000,http://localhost:30080,http://192.168.1.13:30080"
-  REDIS_URL: "redis://legacyops-redis:6379/0"
+  REDIS_URL: "redis://retailops-redis:6379/0"
 
 secret:
-  POSTGRES_DB: "legacyops"
-  POSTGRES_USER: "legacyops"
-  POSTGRES_PASSWORD: "legacyops"
-  DATABASE_URL: "postgresql+psycopg2://legacyops:legacyops@legacyops-postgres:5432/legacyops"
+  POSTGRES_DB: "retailops"
+  POSTGRES_USER: "retailops"
+  POSTGRES_PASSWORD: "retailops"
+  DATABASE_URL: "postgresql+psycopg2://retailops:retailops@retailops-postgres:5432/retailops"

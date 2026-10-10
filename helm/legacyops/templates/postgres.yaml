@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: legacyops-postgres-data
+  name: retailops-postgres-data
   namespace: {{ .Values.namespace.name }}
   labels:
     app.kubernetes.io/name: {{ .Values.postgres.name }}
@@ -49,17 +49,17 @@ spec:
             - name: POSTGRES_DB
               valueFrom:
                 secretKeyRef:
-                  name: legacyops-secret
+                  name: retailops-secret
                   key: POSTGRES_DB
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
-                  name: legacyops-secret
+                  name: retailops-secret
                   key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: legacyops-secret
+                  name: retailops-secret
                   key: POSTGRES_PASSWORD
           readinessProbe:
             exec:
@@ -87,7 +87,7 @@ spec:
       volumes:
         - name: postgres-data
           persistentVolumeClaim:
-            claimName: legacyops-postgres-data
+            claimName: retailops-postgres-data
 
 ---
 apiVersion: v1

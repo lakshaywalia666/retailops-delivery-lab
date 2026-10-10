@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-JOB_QUEUE = os.getenv("LEGACYOPS_JOB_QUEUE", "legacyops:jobs")
+JOB_QUEUE = os.getenv("LEGACYOPS_JOB_QUEUE", "retailops:jobs")
 POLL_TIMEOUT_SECONDS = int(os.getenv("WORKER_POLL_TIMEOUT_SECONDS", "5"))
 
 running = True

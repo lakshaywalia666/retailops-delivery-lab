@@ -28,12 +28,12 @@ spec:
               name: http
           envFrom:
             - configMapRef:
-                name: legacyops-config
+                name: retailops-config
           env:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: legacyops-secret
+                  name: retailops-secret
                   key: DATABASE_URL
           readinessProbe:
             httpGet:

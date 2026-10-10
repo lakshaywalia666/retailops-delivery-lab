@@ -18,31 +18,31 @@ from app import models, schemas
 settings = get_settings()
 
 REQUEST_COUNT = Counter(
-    "legacyops_http_requests_total",
-    "Total HTTP requests processed by LegacyOps backend",
+    "retailops_http_requests_total",
+    "Total HTTP requests processed by RetailOps backend",
     ["method", "endpoint", "http_status"],
 )
 
 REQUEST_LATENCY = Histogram(
-    "legacyops_http_request_duration_seconds",
+    "retailops_http_request_duration_seconds",
     "HTTP request latency in seconds",
     ["method", "endpoint"],
 )
 
 ORDER_CREATED = Counter(
-    "legacyops_orders_created_total",
+    "retailops_orders_created_total",
     "Total orders created through the API",
 )
 
 QUEUE_FAILURES = Counter(
-    "legacyops_queue_failures_total",
+    "retailops_queue_failures_total",
     "Total Redis queue publish failures",
 )
 
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="Developer-provided workload for the LegacyOps 2026 DevOps modernization project.",
+    description="Developer-provided workload for the RetailOps 2026 DevOps modernization project.",
 )
 
 app.add_middleware(
@@ -91,7 +91,7 @@ def enqueue_job(job_type: str, payload: dict) -> None:
     }
     try:
         client = redis_client()
-        client.lpush("legacyops:jobs", json.dumps(job))
+        client.lpush("retailops:jobs", json.dumps(job))
     except Exception:
         QUEUE_FAILURES.inc()
 

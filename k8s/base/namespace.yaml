@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: legacyops
+  name: retailops
   labels:
-    app.kubernetes.io/name: legacyops
-    app.kubernetes.io/part-of: legacyops-2026
+    app.kubernetes.io/name: retailops
+    app.kubernetes.io/part-of: retailops-2026

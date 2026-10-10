@@ -2,7 +2,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-os.environ["DATABASE_URL"] = "sqlite:///./test_legacyops.db"
+os.environ["DATABASE_URL"] = "sqlite:///./test_retailops.db"
 os.environ["REDIS_REQUIRED"] = "false"
 
 from app.main import app

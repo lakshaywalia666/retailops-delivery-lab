@@ -32,12 +32,12 @@ pipeline {
                         python -m compileall app
 
                         APP_ENV=ci \
-                        DATABASE_URL=sqlite:///./test_legacyops.db \
+                        DATABASE_URL=sqlite:///./test_retailops.db \
                         REDIS_REQUIRED=false \
                         pytest -q
 
                         APP_ENV=ci \
-                        DATABASE_URL=postgresql+psycopg2://legacyops:legacyops@localhost:5432/legacyops \
+                        DATABASE_URL=postgresql+psycopg2://retailops:retailops@localhost:5432/retailops \
                         REDIS_URL=redis://localhost:6379/0 \
                         REDIS_REQUIRED=false \
                         python -c "from app.main import app; print('Backend import OK:', app.title)"

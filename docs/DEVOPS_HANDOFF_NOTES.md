@@ -1,6 +1,6 @@
 # DevOps Handoff Notes
 
-This application was written as a realistic workload for the LegacyOps 2026 hybrid DevOps project.
+This application was written as a realistic workload for the RetailOps 2026 hybrid DevOps project.
 
 ## What the developer gives
 

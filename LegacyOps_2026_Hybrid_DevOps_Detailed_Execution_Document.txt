@@ -1,4 +1,4 @@
-LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 Detailed Execution Document for Lakshay Walia
 
 Version: 1.0
@@ -9,7 +9,7 @@ Purpose: Flagship DevOps portfolio project for Junior DevOps Engineer, Cloud Sup
 ================================================================================
 
 Project Name:
-LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 
 Short tagline:
 A production-style DevOps modernization project where a legacy business application is containerized, automated, deployed, monitored, secured, backed up, and operated across a local home server and AWS.
@@ -121,7 +121,7 @@ After modernization:
 ================================================================================
 
 App Name:
-Legacy Retail Operations System
+RetailOps Delivery Lab
 
 Business domain:
 Retail / Inventory / Billing / Order Management
@@ -385,11 +385,11 @@ Backup and DR:
 ================================================================================
 
 Recommended GitHub repository name:
-legacyops-2026-hybrid-devops
+retailops-2026-hybrid-devops
 
 Repository structure:
 
-legacyops-2026-hybrid-devops/
+retailops-2026-hybrid-devops/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
@@ -476,7 +476,7 @@ legacyops-2026-hybrid-devops/
 │       └── monitoring/
 │
 ├── helm/
-│   └── legacyops/
+│   └── retailops/
 │       ├── Chart.yaml
 │       ├── values.yaml
 │       ├── values-staging.yaml
@@ -494,8 +494,8 @@ legacyops-2026-hybrid-devops/
 │           └── hpa.yaml
 │
 ├── argocd/
-│   ├── legacyops-staging.yaml
-│   └── legacyops-prod.yaml
+│   ├── retailops-staging.yaml
+│   └── retailops-prod.yaml
 │
 ├── k8s/
 │   ├── namespaces/
@@ -738,7 +738,7 @@ Commit message examples:
 - add GitHub Actions CI workflow
 - add Terraform AWS EC2 and ECR modules
 - add Ansible K3s installation playbook
-- add Helm chart for LegacyOps app
+- add Helm chart for RetailOps app
 - add Argo CD staging and production applications
 - add Prometheus and Grafana monitoring stack
 - add S3 backup and restore automation
@@ -1038,7 +1038,7 @@ Environment:
 - production: AWS EC2 K3s
 
 Kubernetes objects:
-- namespace: legacyops
+- namespace: retailops
 - frontend deployment
 - backend deployment
 - worker deployment
@@ -1055,10 +1055,10 @@ Kubernetes objects:
 - resource limits
 
 Recommended namespace:
-legacyops
+retailops
 
 Recommended labels:
-app.kubernetes.io/name: legacyops
+app.kubernetes.io/name: retailops
 app.kubernetes.io/component: frontend/backend/worker/postgres/redis
 app.kubernetes.io/environment: staging/prod
 
@@ -1087,12 +1087,12 @@ postgres:
 - limits: 1 CPU, 1Gi memory
 
 Commands:
-kubectl create namespace legacyops
+kubectl create namespace retailops
 kubectl get ns
-kubectl get pods -n legacyops
-kubectl get svc -n legacyops
-kubectl describe pod <pod-name> -n legacyops
-kubectl logs deployment/backend -n legacyops
+kubectl get pods -n retailops
+kubectl get svc -n retailops
+kubectl describe pod <pod-name> -n retailops
+kubectl logs deployment/backend -n retailops
 
 Deliverables:
 - App running on K3s
@@ -1102,8 +1102,8 @@ Deliverables:
 - Database persistent storage
 
 Screenshots:
-- kubectl get pods -n legacyops
-- kubectl get svc -n legacyops
+- kubectl get pods -n retailops
+- kubectl get svc -n retailops
 - app browser screenshot
 - backend logs
 - scaling test
@@ -1119,7 +1119,7 @@ Goal:
 Package Kubernetes manifests using Helm.
 
 Chart path:
-helm/legacyops/
+helm/retailops/
 
 Files:
 Chart.yaml
@@ -1149,12 +1149,12 @@ Values should include:
 - environment name
 
 Commands:
-helm lint helm/legacyops
-helm template legacyops helm/legacyops
-helm upgrade --install legacyops helm/legacyops -n legacyops --create-namespace -f helm/legacyops/values-staging.yaml
-helm list -n legacyops
-helm status legacyops -n legacyops
-helm rollback legacyops 1 -n legacyops
+helm lint helm/retailops
+helm template retailops helm/retailops
+helm upgrade --install retailops helm/retailops -n retailops --create-namespace -f helm/retailops/values-staging.yaml
+helm list -n retailops
+helm status retailops -n retailops
+helm rollback retailops 1 -n retailops
 
 Deliverables:
 - Helm chart
@@ -1185,25 +1185,25 @@ Install Argo CD on:
 - AWS EC2 K3s
 
 Argo CD apps:
-argocd/legacyops-staging.yaml
-argocd/legacyops-prod.yaml
+argocd/retailops-staging.yaml
+argocd/retailops-prod.yaml
 
 Staging app:
 - source: GitHub repo
-- path: helm/legacyops
+- path: helm/retailops
 - values: values-staging.yaml
 - destination: home K3s
-- namespace: legacyops
+- namespace: retailops
 - auto-sync: enabled
 - self-heal: enabled
 - prune: enabled
 
 Production app:
 - source: GitHub repo
-- path: helm/legacyops
+- path: helm/retailops
 - values: values-prod.yaml
 - destination: AWS K3s
-- namespace: legacyops
+- namespace: retailops
 - auto-sync: manual or enabled after testing
 - self-heal: enabled
 - prune: enabled
@@ -1221,8 +1221,8 @@ Commands:
 kubectl create namespace argocd
 kubectl apply -n argocd -f <argocd-install-manifest>
 kubectl get pods -n argocd
-kubectl apply -f argocd/legacyops-staging.yaml
-kubectl apply -f argocd/legacyops-prod.yaml
+kubectl apply -f argocd/retailops-staging.yaml
+kubectl apply -f argocd/retailops-prod.yaml
 
 Deliverables:
 - Argo CD installed
@@ -1233,7 +1233,7 @@ Deliverables:
 
 Screenshots:
 - Argo CD dashboard
-- legacyops app Synced/Healthy
+- retailops app Synced/Healthy
 - sync history
 - diff view
 - Git commit updating image tag
@@ -1440,7 +1440,7 @@ Collect logs from:
 - system pods optional
 
 Useful LogQL:
-{namespace="legacyops"}
+{namespace="retailops"}
 {app="backend"}
 {app="worker"}
 {app="backend"} |= "ERROR"
@@ -1566,7 +1566,7 @@ Restore flow:
 6. Verify data.
 
 S3 backup path:
-s3://legacyops-backups/postgres/YYYY/MM/DD/legacyops-db-TIMESTAMP.sql.gz
+s3://retailops-backups/postgres/YYYY/MM/DD/retailops-db-TIMESTAMP.sql.gz
 
 Backup schedule:
 - daily backup for demo
@@ -1599,7 +1599,7 @@ Create docs/15-incident-runbook.md
 
 Incident 1: Pod Crash
 Action:
-kubectl delete pod <backend-pod> -n legacyops
+kubectl delete pod <backend-pod> -n retailops
 
 Expected:
 - Kubernetes recreates pod
@@ -1632,7 +1632,7 @@ Document:
 Incident 3: Database Down
 Action:
 Scale PostgreSQL down:
-kubectl scale statefulset postgres --replicas=0 -n legacyops
+kubectl scale statefulset postgres --replicas=0 -n retailops
 
 Expected:
 - backend readiness fails
@@ -1751,7 +1751,7 @@ Each issue should have:
 
 README structure:
 
-# LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+# RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 
 ## Overview
 A production-style DevOps modernization project where a legacy retail operations app is containerized, deployed, monitored, secured, backed up, and operated across a local K3s homelab and AWS EC2-based K3s environment.
@@ -1864,8 +1864,8 @@ Ansible:
 
 Kubernetes:
 [ ] kubectl get nodes
-[ ] kubectl get pods -n legacyops
-[ ] kubectl get svc -n legacyops
+[ ] kubectl get pods -n retailops
+[ ] kubectl get svc -n retailops
 [ ] kubectl describe pod
 [ ] kubectl logs backend
 [ ] scaling test
@@ -1954,7 +1954,7 @@ disaster-recovery
 ================================================================================
 
 Project:
-LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 
 Bullets:
 - Modernized a legacy-style business application into a hybrid DevOps platform using Docker Compose, K3s Kubernetes, Helm, Argo CD, Jenkins, GitHub Actions, Terraform, and Ansible.
@@ -1965,7 +1965,7 @@ Bullets:
 - Created PostgreSQL backup and restore automation with S3 storage and documented incident runbooks for pod failures, bad deployments, database downtime, high CPU, and rollback recovery.
 
 Short resume version:
-LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 Docker, Kubernetes/K3s, Helm, AWS, Terraform, Ansible, Jenkins, GitHub Actions, Argo CD, Prometheus, Grafana, Loki, Trivy, S3
 - Built a production-style hybrid DevOps modernization platform using local K3s staging and AWS EC2-based K3s production.
 - Automated AWS infrastructure, Linux configuration, CI/CD, GitOps deployment, monitoring, logging, security scanning, backup, restore, and incident recovery workflows.
@@ -1975,7 +1975,7 @@ Docker, Kubernetes/K3s, Helm, AWS, Terraform, Ansible, Jenkins, GitHub Actions, 
 ================================================================================
 
 Title:
-LegacyOps 2026 — Hybrid Cloud DevOps Modernization Platform
+RetailOps 2026 — Hybrid Cloud DevOps Modernization Platform
 
 Description:
 Built a production-style hybrid DevOps modernization project where a legacy retail operations application was containerized, deployed, monitored, secured, backed up, and operated across a local homelab and AWS environment.
@@ -1992,7 +1992,7 @@ AWS, Linux, Docker, Docker Compose, Kubernetes, K3s, Helm, Terraform, Ansible, J
 ================================================================================
 
 Post:
-I completed LegacyOps 2026, a hybrid cloud DevOps modernization project built across AWS and my local homelab server.
+I completed RetailOps 2026, a hybrid cloud DevOps modernization project built across AWS and my local homelab server.
 
 The goal was to take a legacy-style business application and modernize its deployment and operations using real DevOps practices.
 
@@ -2021,7 +2021,7 @@ When interviewer asks:
 "Tell me about your project."
 
 Answer:
-LegacyOps 2026 is a hybrid cloud DevOps modernization project. I created a legacy-style retail operations application and focused on modernizing its deployment and operations. I containerized the app using Docker and Docker Compose, deployed it to K3s Kubernetes using Helm, automated AWS infrastructure using Terraform, configured Linux servers using Ansible, implemented CI/CD using GitHub Actions and Jenkins, used Argo CD for GitOps deployment, added Prometheus and Grafana monitoring, Loki logging, Trivy/Gitleaks/Checkov security scanning, and PostgreSQL backup/restore automation using AWS S3.
+RetailOps 2026 is a hybrid cloud DevOps modernization project. I created a legacy-style retail operations application and focused on modernizing its deployment and operations. I containerized the app using Docker and Docker Compose, deployed it to K3s Kubernetes using Helm, automated AWS infrastructure using Terraform, configured Linux servers using Ansible, implemented CI/CD using GitHub Actions and Jenkins, used Argo CD for GitOps deployment, added Prometheus and Grafana monitoring, Loki logging, Trivy/Gitleaks/Checkov security scanning, and PostgreSQL backup/restore automation using AWS S3.
 
 The main goal was not only deployment but also operations: monitoring, logging, backup, rollback, and incident simulation. I tested pod crash recovery, bad image rollback, database downtime, and high CPU scenarios.
 

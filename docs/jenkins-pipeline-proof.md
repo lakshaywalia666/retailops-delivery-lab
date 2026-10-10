@@ -1,10 +1,10 @@
-# LegacyOps 2026 Jenkins Pipeline Proof
+# RetailOps 2026 Jenkins Pipeline Proof
 
 ## Status
 
 A Jenkins declarative pipeline has been added using a root-level `Jenkinsfile`.
 
-This pipeline validates the LegacyOps application through backend checks, frontend build checks, Docker Compose validation, health checks, and cleanup.
+This pipeline validates the RetailOps application through backend checks, frontend build checks, Docker Compose validation, health checks, and cleanup.
 
 ## Pipeline Stages
 
@@ -30,7 +30,7 @@ Local validation result:
 
 ```text
 3 passed, 2 warnings
-Backend import OK: Legacy Retail Operations System
+Backend import OK: RetailOps Delivery Lab
 ```
 
 The warnings are FastAPI deprecation warnings and do not fail the pipeline.
@@ -67,19 +67,19 @@ The Docker Compose stage performs the following checks:
 Local validation result:
 
 ```text
-{"status":"ok","service":"Legacy Retail Operations System","version":"1.0.0","environment":"docker"}
+{"status":"ok","service":"RetailOps Delivery Lab","version":"1.0.0","environment":"docker"}
 HTTP/1.1 200 OK
 ```
 
 Cleanup completed successfully:
 
 ```text
-Container legacyops-frontend Removed
-Container legacyops-backend Removed
-Container legacyops-redis Removed
-Container legacyops-postgres Removed
-Volume legacyops-application_legacyops_postgres_data Removed
-Network legacyops-application_default Removed
+Container retailops-frontend Removed
+Container retailops-backend Removed
+Container retailops-redis Removed
+Container retailops-postgres Removed
+Volume retailops-application_retailops_postgres_data Removed
+Network retailops-application_default Removed
 ```
 
 ## Notes
